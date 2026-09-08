@@ -187,6 +187,73 @@ export const ProductRepository = {
   },
 
   /**
+   * Atualiza a foto (URL ou Base64) de um produto específico.
+   * @param {string} productId ID do produto
+   * @param {string} imageData Base64 ou URL da nova imagem
+   * @returns {Array} Lista atualizada de produtos
+   */
+  updateProductImage: (productId, imageData) => {
+    try {
+      const products = ProductRepository.getAllProducts();
+      const updated = products.map(p => {
+        if (p.id === productId) {
+          return { ...p, image: imageData };
+        }
+        return p;
+      });
+      localStorage.setItem('gd_products', JSON.stringify(updated));
+      return updated;
+    } catch (error) {
+      console.error('Erro ao atualizar foto do produto no LocalStorage:', error);
+      return [];
+    }
+  },
+
+  /**
+   * Adiciona um novo produto com suporte a upload de imagem Base64.
+   * @param {Object} newProduct { name, description, price, category, image, stock }
+   * @returns {Array} Lista atualizada de produtos
+   */
+  addProduct: (newProduct) => {
+    try {
+      const products = ProductRepository.getAllProducts();
+      const id = newProduct.id || `doce-${Date.now()}`;
+      const productToAdd = {
+        id,
+        name: newProduct.name || 'Novo Doce',
+        description: newProduct.description || '',
+        price: parseFloat(newProduct.price) || 0,
+        category: newProduct.category || 'Novidades',
+        image: newProduct.image || '',
+        stock: parseInt(newProduct.stock, 10) || 0
+      };
+      const updated = [productToAdd, ...products];
+      localStorage.setItem('gd_products', JSON.stringify(updated));
+      return updated;
+    } catch (error) {
+      console.error('Erro ao adicionar produto no LocalStorage:', error);
+      return [];
+    }
+  },
+
+  /**
+   * Exclui um produto do catálogo.
+   * @param {string} productId ID do produto a remover
+   * @returns {Array} Lista atualizada
+   */
+  deleteProduct: (productId) => {
+    try {
+      const products = ProductRepository.getAllProducts();
+      const updated = products.filter(p => p.id !== productId);
+      localStorage.setItem('gd_products', JSON.stringify(updated));
+      return updated;
+    } catch (error) {
+      console.error('Erro ao deletar produto do LocalStorage:', error);
+      return [];
+    }
+  },
+
+  /**
    * Reduz o estoque de múltiplos itens comprados de uma só vez (fechamento de pedido).
    * @param {Array} items Lista de itens do carrinho [{ id, quantity }]
    * @returns {boolean} Se a operação foi bem-sucedida ou se faltou estoque
@@ -220,3 +287,4 @@ export const ProductRepository = {
     }
   }
 };
+

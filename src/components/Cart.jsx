@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { OrderRepository } from '../repositories/OrderRepository';
 import { ProductRepository } from '../repositories/ProductRepository';
 import { X, Trash2, CheckCircle2, AlertTriangle, CreditCard, Landmark, DollarSign, Wallet } from 'lucide-react';
+import { handleImageError } from '../utils/imageFallback';
 
 const Cart = ({ isOpen, onClose, onOrderPlaced, onRefreshProducts }) => {
   const { user } = useAuth();
@@ -142,7 +143,13 @@ const Cart = ({ isOpen, onClose, onOrderPlaced, onRefreshProducts }) => {
             <div className="cart-items-list">
               {cart.map(item => (
                 <div key={item.id} className="cart-item-row">
-                  <img src={item.image} alt={item.name} className="cart-item-img" />
+                  <img 
+                    src={item.image} 
+                    alt={item.name} 
+                    className="cart-item-img" 
+                    onError={handleImageError}
+                  />
+
                   <div className="cart-item-details">
                     <h4 className="cart-item-name">{item.name}</h4>
                     <span className="cart-item-unit-price">R$ {item.price.toFixed(2)}</span>

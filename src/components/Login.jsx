@@ -70,10 +70,18 @@ const Login = () => {
         </div>
       </div>
       <div className="login-right">
-        <img src="/imagem 1.jpg" alt="Guimarães Doces Logotipo" className="login-logo-img" />
+        <div className="login-logo-3d-wrapper">
+          <img 
+            src="/logo_3d.png" 
+            alt="Guimarães Doces Logotipo 3D" 
+            className="login-logo-img-3d" 
+            onError={(e) => handleImageError(e, '/logo_3d.svg')}
+          />
+        </div>
         <h3 className="login-right-brand">Guimarães Doces</h3>
         <p className="login-right-text">Qualidade, amor e doçura artesanal.</p>
       </div>
+
     </div>
   );
 };

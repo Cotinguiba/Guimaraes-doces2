@@ -2,6 +2,7 @@ import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { ShoppingCart, LogOut, Phone, ShieldCheck, User } from 'lucide-react';
+import { handleImageError } from '../utils/imageFallback';
 
 const Header = ({ onOpenCart, activeTab, onSelectTab }) => {
   const { user, logout, isAdmin } = useAuth();
@@ -38,14 +39,20 @@ const Header = ({ onOpenCart, activeTab, onSelectTab }) => {
       </div>
 
       <div className="header-hero">
-        <div className="logo-container">
-          <img src="/imagem 1.jpg" alt="Guimarães Doces Logo" className="header-logo" />
+        <div className="logo-container-3d">
+          <img 
+            src="/logo_3d.png" 
+            alt="Guimarães Doces Logo 3D" 
+            className="header-logo-3d" 
+            onError={(e) => handleImageError(e, '/logo_3d.svg')}
+          />
         </div>
         <div className="title-container">
-          <h1 className="rotating-title">Guimarães Doces</h1>
+          <h1 className="static-title">Guimarães Doces</h1>
           <p className="header-subtitle">Adoçando seus melhores momentos com amor e arte</p>
         </div>
       </div>
+
 
       <nav className="header-navigation">
         <div className="container nav-content">

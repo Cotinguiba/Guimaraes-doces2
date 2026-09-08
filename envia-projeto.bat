@@ -5,8 +5,8 @@ git init
 echo [i] Adicionando todos os arquivos ao index...
 git add .
 
-echo [i] Realizando o commit inicial...
-git commit -m "Initial commit - Guimaraes Doces"
+echo [i] Realizando o commit das alteracoes...
+git commit -m "Fix upload de fotos, logo 3D giratorio, titulo estatico e suporte a rede externa"
 
 echo [i] Configurando a branch principal como 'main'...
 git branch -M main
@@ -18,5 +18,5 @@ git remote add origin https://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@github.co
 echo [i] Enviando o projeto para o GitHub (push)...
 git push -u origin main
 
-echo [+] Projeto enviado com sucesso!
+echo [+] Projeto enviado com sucesso para o GitHub!
 pause

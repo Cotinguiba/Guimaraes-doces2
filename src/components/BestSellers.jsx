@@ -1,7 +1,9 @@
 import React from 'react';
 import { Award, Star } from 'lucide-react';
+import { handleImageError } from '../utils/imageFallback';
 
 const BestSellers = () => {
+
   // Dados simulados dos doces mais vendidos da semana baseados nas categorias do brief
   const weeklyBestSellers = [
     {
@@ -81,7 +83,13 @@ const BestSellers = () => {
                 </td>
                 <td className="product-td">
                   <div className="product-cell-content">
-                    <img src={item.image} alt={item.name} className="product-cell-img" />
+                    <img 
+                      src={item.image} 
+                      alt={item.name} 
+                      className="product-cell-img" 
+                      onError={handleImageError}
+                    />
+
                     <div>
                       <span className="product-cell-name">{item.name}</span>
                       {item.rank === 1 && (

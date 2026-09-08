@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { ShoppingBag, EyeOff } from 'lucide-react';
+import { handleImageError } from '../utils/imageFallback';
 
 const ProductList = ({ products }) => {
   const { cart, addToCart, updateQuantity } = useCart();
@@ -37,7 +38,13 @@ const ProductList = ({ products }) => {
           return (
             <div key={product.id} className="product-card">
               {isOutOfStock && <span className="out-of-stock-badge">Esgotado</span>}
-              <img src={product.image} alt={product.name} className="product-card-image" />
+              <img 
+                src={product.image} 
+                alt={product.name} 
+                className="product-card-image" 
+                onError={handleImageError}
+              />
+
               
               <div>
                 <h3 className="product-card-title">{product.name}</h3>
